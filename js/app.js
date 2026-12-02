@@ -25,7 +25,7 @@ const logo = (height) => `<img class="logo-light" src="assets/logo-light.png" al
 function header() {
   const lang = getLang();
   return `<header class="topbar">
-    <a class="brand" href="${CONFIG.homeUrl}" aria-label="ICTebook">${logo(36)}<span class="brand-tag">${esc(CONFIG.appName)}</span></a>
+    <a class="brand" href="${CONFIG.homeUrl}" aria-label="ICTebook">${logo(36)}</a>
     <div class="topbar-right">
       <a class="exam-link" href="https://shahinooriatc.github.io/Exam_Controller_V2/" target="_blank" rel="noopener noreferrer">EXAM</a>
       <button class="seg" data-action="lang" aria-label="Language">
