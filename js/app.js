@@ -83,7 +83,7 @@ function body() {
 }
 
 function render({ keepScroll = false } = {}) {
-  root.innerHTML = `${header()}<main class="wrap ${state.view === 'preview' ? 'wrap-wide' : ''}">${body()}</main>`;
+  root.innerHTML = `${header()}<main class="wrap ${state.view === 'preview' ? 'wrap-wide' : state.view === 'home' ? 'wrap-hub' : ''}">${body()}</main>`;
   if (state.view === 'preview') fitPreview();
   root.querySelector('.pill.is-active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (!keepScroll) window.scrollTo(0, 0);
