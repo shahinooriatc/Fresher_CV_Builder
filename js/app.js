@@ -13,7 +13,7 @@ import { fitPreview, previewView, showTemplate } from './views/preview.js';
 import { reviewView } from './views/review.js';
 
 const root = document.getElementById('app');
-// view: loading | error | login | form | review | preview
+// view: loading | error | login | home | form | review | preview
 const state = { user: null, store: null, view: 'loading', tab: TABS[0].id };
 
 // ---- drawing ---------------------------------------------------------------
@@ -45,11 +45,38 @@ const loginView = () => `<div class="login-wrap"><section class="login">
   <a class="link" href="${CONFIG.signupUrl}">${t('loginNoAccount')}</a>
 </section></div>`;
 
+const homeView = () => `<section class="hub">
+  <div class="hub-heading">
+    <span class="hub-eyebrow">ICTEBOOK CAREER TOOLKIT</span>
+    <h1>Build Your Future, One Step at a Time</h1>
+    <p>Choose a tool to get started. More career resources are on the way.</p>
+  </div>
+  <div class="hub-grid">
+    <article class="hub-card hub-card-live">
+      <span class="hub-icon" aria-hidden="true">✦</span>
+      <span class="hub-status">FREE · AVAILABLE NOW</span>
+      <h2>Build Your CV</h2>
+      <p>Create a professional CV with our easy step-by-step builder.</p>
+      <div class="hub-price">0 <small>COST</small></div>
+      <button class="hub-cta" data-action="start-cv">BUILD YOUR CV <span aria-hidden="true">→</span></button>
+    </article>
+    ${Array.from({length:11},(_,i)=>`<article class="hub-card hub-card-soon">
+      <span class="hub-icon" aria-hidden="true">${['✧','◇','◎','✦','◈','✳','⌘','✺','◉','✣','✧'][i]}</span>
+      <span class="hub-status">CAREER TOOL ${String(i+2).padStart(2,'0')}</span>
+      <h2>Coming Soon</h2>
+      <p>Something useful for your career journey is on its way.</p>
+      <span class="hub-soon-label">COMING SOON</span>
+    </article>`).join('')}
+  </div>
+  <p class="hub-footer">Made for students and fresh graduates · ICTebook</p>
+</section>`;
+
 function body() {
   const { view, store, tab } = state;
   if (view === 'loading') return `<div class="loading">${t('loading')}</div>`;
   if (view === 'error') return `<div class="login-wrap"><section class="login"><p>${t('configError')}</p></section></div>`;
   if (view === 'login') return loginView();
+  if (view === 'home') return homeView();
   if (view === 'review') return reviewView(store.data);
   if (view === 'preview') return previewView(store.data, store.template);
   return formView(store.data, tab);
@@ -91,7 +118,7 @@ function onUser(user) {
   const personal = state.store.data.personal;
   if (!personal.fullName && user.name) state.store.set('personal.fullName', user.name);
   if (!personal.email && user.email) state.store.set('personal.email', user.email);
-  state.view = 'form';
+  state.view = 'home';
   render();
 }
 
@@ -106,6 +133,7 @@ function syncThemeColor() {
 }
 
 const actions = {
+  'start-cv'() { go('form'); },
   theme() {
     const dark = document.documentElement.classList.toggle('dark');
     ls.set('cvb:theme', dark ? 'dark' : 'light');
