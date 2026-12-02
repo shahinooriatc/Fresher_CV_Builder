@@ -71,6 +71,32 @@ const homeView = () => `<section class="hub">
   <p class="hub-footer">Made for students and fresh graduates · ICTebook</p>
 </section>`;
 
+function siteFooter() {
+  return `<footer class="site-footer" aria-label="Contact and institute information">
+    <div class="site-footer-inner">
+      <section class="footer-profile">
+        <span class="footer-kicker">AN ICTEBOOK INITIATIVE</span>
+        <h2>Shahinoor Alam</h2>
+        <p class="footer-role">Lecturer (ICT)</p>
+        <p class="footer-institute">Imran Ahmad Technical College</p>
+        <p class="footer-address">Companigonj, Sylhet, Bangladesh</p>
+      </section>
+      <section class="footer-contact" aria-label="Contact details">
+        <h3>Get in touch</h3>
+        <a href="mailto:shahinooriatc@gmail.com">shahinooriatc@gmail.com</a>
+        <a href="https://www.ictebook.com" target="_blank" rel="noopener noreferrer">www.ictebook.com</a>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/Shahinooralamfb" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile">Facebook</a>
+          <a href="https://www.youtube.com/@ictebook" target="_blank" rel="noopener noreferrer" aria-label="ICTebook YouTube channel">YouTube</a>
+        </div>
+      </section>
+    </div>
+    <div class="footer-bottom">
+      <span>© ${new Date().getFullYear()} Shahinoor Alam. All rights reserved.</span>
+      <span>Developed &amp; Maintained, Owned By <strong>Shahinoor Alam</strong></span>
+    </div>
+  </footer>`;
+}
 function body() {
   const { view, store, tab } = state;
   if (view === 'loading') return `<div class="loading">${t('loading')}</div>`;
@@ -83,7 +109,7 @@ function body() {
 }
 
 function render({ keepScroll = false } = {}) {
-  root.innerHTML = `${header()}<main class="wrap ${state.view === 'preview' ? 'wrap-wide' : state.view === 'home' ? 'wrap-hub' : ''}">${body()}</main>`;
+  root.innerHTML = `${header()}<main class="wrap ${state.view === 'preview' ? 'wrap-wide' : state.view === 'home' ? 'wrap-hub' : ''}">${body()}</main>${siteFooter()}`;
   if (state.view === 'preview') fitPreview();
   root.querySelector('.pill.is-active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   if (!keepScroll) window.scrollTo(0, 0);
