@@ -27,6 +27,7 @@ function header() {
   return `<header class="topbar">
     <a class="brand" href="${CONFIG.homeUrl}" aria-label="ICTebook">${logo(36)}<span class="brand-tag">${esc(CONFIG.appName)}</span></a>
     <div class="topbar-right">
+      <a class="exam-link" href="https://shahinooriatc.github.io/Exam_Controller/" target="_blank" rel="noopener noreferrer">EXAM</a>
       <button class="seg" data-action="lang" aria-label="Language">
         <span class="${lang === 'bn' ? 'on' : ''}">বাং</span><span class="${lang === 'en' ? 'on' : ''}">EN</span></button>
       <button class="icon-btn theme-btn" data-action="theme" aria-label="${t('theme')}">${ICON.moon}${ICON.sun}</button>
