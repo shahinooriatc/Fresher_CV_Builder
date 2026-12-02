@@ -5,11 +5,8 @@ export const CONFIG = {
   signupUrl: 'https://www.ictebook.com/login', // where a student creates an ICTebook account
 
   auth: {
-    // 'supabase' = login required with the ICTebook account.
-    // 'off'      = no login (for local development only).
-    mode: 'supabase',
-    supabaseUrl: 'https://jexuwampjfzdzuezjfol.supabase.co',
-    supabaseKey: 'sb_publishable_QMOeTLzzUDb0Czqr80oqwg_pvUkS5KY', // publishable key, safe in the browser
+    // Authentication is disabled. Anyone can build a CV without signing in.
+    mode: 'off',
   },
 
   defaultLang: 'bn',          // 'bn' | 'en'
