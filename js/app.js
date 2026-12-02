@@ -60,9 +60,16 @@ const homeView = () => `<section class="hub">
       <div class="hub-price">0 <small>COST</small></div>
       <button class="hub-cta" data-action="start-cv">BUILD YOUR CV <span aria-hidden="true">→</span></button>
     </article>
-    ${Array.from({length:11},(_,i)=>`<article class="hub-card hub-card-soon">
-      <span class="hub-icon" aria-hidden="true">${['✧','◇','◎','✦','◈','✳','⌘','✺','◉','✣','✧'][i]}</span>
-      <span class="hub-status">CAREER TOOL ${String(i+2).padStart(2,'0')}</span>
+    <a class="hub-card hub-card-exam" href="https://shahinooriatc.github.io/Exam_Controller_V2/" target="_blank" rel="noopener noreferrer" aria-label="Open Exam Controller">
+      <span class="hub-icon" aria-hidden="true">▤</span>
+      <span class="hub-status">EXAM MANAGEMENT · AVAILABLE NOW</span>
+      <h2>Exam Controller</h2>
+      <p>Open the exam management system to manage and access examination tools.</p>
+      <span class="hub-exam-cta">OPEN EXAM CONTROLLER <span aria-hidden="true">↗</span></span>
+    </a>
+    ${Array.from({length:10},(_,i)=>`<article class="hub-card hub-card-soon">
+      <span class="hub-icon" aria-hidden="true">${['✧','◇','◎','✦','◈','✳','⌘','✺','◉','✣'][i]}</span>
+      <span class="hub-status">CAREER TOOL ${String(i+3).padStart(2,'0')}</span>
       <h2>Coming Soon</h2>
       <p>Something useful for your career journey is on its way.</p>
       <span class="hub-soon-label">COMING SOON</span>
