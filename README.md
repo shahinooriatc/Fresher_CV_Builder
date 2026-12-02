@@ -1,5 +1,6 @@
 # ICTebook CV Builder
 
+Live Link:https://shahinooriatc.github.io/Fresher_CV_Builder
 A static CV / resume builder for students and fresh graduates. No build step and
 no backend: plain HTML, CSS and JavaScript modules. Push the folder to GitHub and
 turn on GitHub Pages.
